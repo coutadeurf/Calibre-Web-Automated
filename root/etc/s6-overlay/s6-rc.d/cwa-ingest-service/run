@@ -1,7 +1,7 @@
 #!/usr/bin/with-contenv bash
 
 # Drop privileges to abc (LinuxServer PUID/PGID user); not when sourced by tests
-if [ "$(id -u)" = "0" ] && [ "${CWA_INGEST_SERVICE_TEST_MODE:-0}" != "1" ]; then
+if [ "$(id -u)" = "0" ] && [ "$(id -u abc 2>/dev/null)" != "0" ] && [ "${CWA_INGEST_SERVICE_TEST_MODE:-0}" != "1" ]; then
     exec s6-setuidgid abc "$0" "$@"
 fi
 
@@ -593,3 +593,4 @@ run_watcher() {
 # run in the foreground it made the service ignore s6's stop/restart requests.
 run_watcher &
 wait "$!"
+
