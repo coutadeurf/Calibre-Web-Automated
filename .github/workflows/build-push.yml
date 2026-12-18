@@ -1,0 +1,36 @@
+name: build-push-ghcr
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout homelab-2patches
+        uses: actions/checkout@v4
+        with:
+          ref: homelab-2patches
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          push: true
+          platforms: linux/amd64
+          build-args: |
+            BUILD_DATE=${{ github.run_started_at }}
+            VERSION=homelab-2patches
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/calibre-web-automated:homelab-2patches
+            ghcr.io/${{ github.repository_owner }}/calibre-web-automated:latest-homelab
