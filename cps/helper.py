@@ -1507,6 +1507,11 @@ def get_download_link(book_id, book_format, client):
     file_name = book.title
     if len(book.series) > 0:
         file_name = file_name + ' - ' + book.series[0].name
+        if book.series_index:
+            series_index = book.series_index
+            if float(series_index).is_integer():
+                series_index = int(series_index)
+            file_name = file_name + ' #' + str(series_index)
     if len(book.authors) > 0:
         file_name = file_name + ' - ' + book.authors[0].name
     file_name = get_valid_filename(file_name, replace_whitespace=False)
