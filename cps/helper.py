@@ -1505,6 +1505,8 @@ def get_download_link(book_id, book_format, client):
             log.error(f"Failed to log download stats: {e}")
 
     file_name = book.title
+    if len(book.series) > 0:
+        file_name = file_name + ' - ' + book.series[0].name
     if len(book.authors) > 0:
         file_name = file_name + ' - ' + book.authors[0].name
     file_name = get_valid_filename(file_name, replace_whitespace=False)
@@ -1593,3 +1595,4 @@ def get_internal_api_url(path):
         path = "/" + path
         
     return f"{protocol}://127.0.0.1:{port}{path}"
+
